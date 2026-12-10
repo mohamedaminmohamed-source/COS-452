@@ -1,6 +1,9 @@
 COS 452 Labs
 COS 452 WebGL Labs
 
+[Capstone](Cap/)  
+(https://mohamedaminmohamed-source.github.io/COS-452/Cap/)
+
 [Week 2](week2/)  
 (https://mohamedaminmohamed-source.github.io/COS-452/week2/)
 
@@ -37,6 +40,4 @@ COS 452 WebGL Labs
 [Week 13](Week13/)  
 (https://mohamedaminmohamed-source.github.io/COS-452/Week13/)
 
-[Capstone](Cap/)  
-(https://mohamedaminmohamed-source.github.io/COS-452/Cap/)
 
