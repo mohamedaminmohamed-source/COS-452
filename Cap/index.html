@@ -10,11 +10,14 @@
     #instructions { position: fixed;top: 25px;left: 25px;color: white;font-family: Arial, sans-serif;font-size: 14px;}
     #instructions p {margin: 6px 0;}
     #powerMeter {position: fixed;top: 25px;right: 25px;color: white;font-family: Arial, sans-serif;font-size: 14px;}
-    #power {width: 130px;accent-color: yellow;}
+    #hitMessage {position: fixed;top: 20%;left: 50%;transform: translateX(-50%);color: #4dff88;font: bold 42px Arial, sans-serif;text-shadow: 0 0 15px #00ff66;opacity: 0;pointer-events: none;transition: opacity 0.2s;}
+    #missMessage {position: fixed;top: 20%;left: 50%;transform: translateX(-50%);color: #f12c2c;font: bold 42px Arial, sans-serif;text-shadow: 0 0 15px #ed2828;opacity: 0;pointer-events: none;transition: opacity 0.2s;}
   </style>
 </head>
 <body>
   <canvas id="gl-canvas"></canvas>
+  <div id="hitMessage">HIT!</div>
+  <div id="missMessage">MISS!</div>
   <div id="aimArrow">➤</div>
   <div id="instructions">
   <b>Controls</b>
@@ -202,8 +205,6 @@
 
     targetImage.src = "Target.png";
 
-    gl.bindVertexArray(null);
-
     gl.enable(gl.DEPTH_TEST);
 
     // ---- interaction state ----
@@ -300,6 +301,11 @@
         if (distance < 0.58) {
           flying = false;
           resetIn = 0.7;
+          const hitMessage = document.getElementById("hitMessage");
+          hitMessage.style.opacity = "1";
+          setTimeout(() => {
+            hitMessage.style.opacity = "0";
+          }, 500);
         } else if (
           position[2] < target[2] - 1.5 ||
           position[1] < -3.0 ||
@@ -307,6 +313,12 @@
         ) {
           flying = false;
           resetIn = 0.7;
+
+          const missMessage = document.getElementById("missMessage");
+          missMessage.style.opacity = "1";
+          setTimeout(() => {
+            missMessage.style.opacity = "0";
+          }, 500);
         }
 
       } else if (resetIn > 0) {
@@ -373,6 +385,26 @@
       gl.useProgram(program);
       gl.uniform3f(uLight, 0.5, 0.7, 1.0);
 
+      function drawTargetBox(x, y, z, sx, sy, sz) {
+        const m = multiply(
+          translation(x, y, z),
+          scaling(sx, sy, sz)
+        );
+
+        gl.uniformMatrix4fv(uMVP, false, multiply(PV, m));
+        gl.uniformMatrix4fv(uModel, false, m);
+        gl.drawArrays(gl.TRIANGLES, 0, 36);
+      }
+
+      const [tx, ty, tz] = target;
+
+      drawTargetBox(tx, ty, tz - 0.20, 1.5, 1.5, 0.25);
+
+      drawTargetBox(tx - 0.7, ty, tz, 0.12, 1.5, 0.15);
+      drawTargetBox(tx + 0.7, ty, tz, 0.12, 1.5, 0.15);
+      drawTargetBox(tx, ty + 0.7, tz, 1.5, 0.12, 0.15);
+      drawTargetBox(tx, ty - 0.7, tz, 1.5, 0.12, 0.15);
+
 
       const model = multiply(
         multiply(
@@ -384,10 +416,8 @@
 
       const mvp = multiply(PV, model);
 
-        gl.useProgram(program);
         gl.uniformMatrix4fv(uMVP, false, mvp);
         gl.uniformMatrix4fv(uModel, false, model);
-        gl.uniform3f(uLight, 0.5, 0.7, 1.0);
         gl.drawArrays(gl.TRIANGLES, 0, 36);
 
       requestAnimationFrame(frame);
