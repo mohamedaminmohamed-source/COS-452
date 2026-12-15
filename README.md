@@ -1,5 +1,6 @@
 COS 452 Labs
-COS 452 WebGL Labs
+
+Hit or Miss is a 3D aiming game where players shoot a rotating cube at a target. It uses 3D geometry, perspective projection, lighting, and keyboard interaction to create a simple minigame that builds directly on the techniques covered throughout the course.
 
 [Capstone](Cap/)  
 (https://mohamedaminmohamed-source.github.io/COS-452/Cap/)
